@@ -627,24 +627,18 @@ bot.hears([/fuck/i], (ctx) => {
 
 //Check for edited message scam posts
 bot.on('edited_message', (ctx) => {
-  //let chatid = ctx.message.chat.id;
-  //let userid = ctx.message.from.id;
-  let msg = ctx.message;
-  if (ctx.from._is_in_admin_list) {
-  } else {
-    if (ctx.editedMessage.photo) {
-      //ctx.deleteMessage();
-      //bot.kickChatMember(chatid, userid);
-    }
-    //If message contains link
-    if (msg.includes = "tinyurl.com") {
-      ctx.deleteMessage();
-    }
-    if (msg.includes = "bit.ly") {
-      ctx.deleteMessage();
-    }
+  if (ctx.from._is_in_admin_list) return; // admin, let it slide
+
+  //Edited updates arrive on ctx.editedMessage (ctx.message is undefined here)
+  const text = (ctx.editedMessage.text || ctx.editedMessage.caption || '').toLowerCase();
+  //If message contains a shortened link
+  if (text.includes("tinyurl.com") || text.includes("bit.ly")) {
+    ctx.deleteMessage();
   }
 });
+
+//Log failed Telegram calls (e.g. missing delete/ban rights) instead of letting Node exit
+process.on('unhandledRejection', (err) => console.error('Unhandled rejection:', err.message || err));
 
 //Clear the command queue (helps prevent backlog when restarted)
 bot.polling.offset = -1;
