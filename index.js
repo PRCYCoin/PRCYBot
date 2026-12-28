@@ -5,7 +5,7 @@ const Markup = require('telegraf/markup')
 const rateLimit = require('telegraf-ratelimit')
 const token = process.env.TELEGRAM_API_KEY || '';
 const bot = new Telegraf(token, { username: 'PRCY_Coin_Bot' });
-const axios = require('axios');
+// const axios = require('axios'); // only used for PRivaCYDEX (disabled)
 
 // Set limit to 1 message per 0.5 second (for those having fun with good bot/bad bot) - can be adjusted or removed if necessary
 const limitConfig = {
@@ -39,47 +39,49 @@ const walletversion = "2.0.0.6"
 const officialID = "-1001251263614"
 const loungeID = "-1001475331704"
 const isBprcyStakingAvailable = false; // bPRCY staking options available?
-const checkDex = false;
+// PRivaCYDEX disabled
+// const checkDex = false;
 
-async function getUniqueFromAssets() {
-  if (checkDex === false) return [];
-  try {
-    const response = await axios.get('https://api.privacydex.io/api/SwapRoutes', {
-      headers: {
-        accept: 'text/plain'
-      }
-    });
-
-    if (response.status === 200) {
-      const result = response.data.result;
-      const uniqueFromAssets = new Set();
-
-      result.forEach(route => {
-        uniqueFromAssets.add(route.fromAsset);
-      });
-
-      return Array.from(uniqueFromAssets);
-    } else {
-      console.error('Failed to fetch data from the API.');
-      return [];
-    }
-  } catch (error) {
-    console.error('An error occurred:', error.message);
-    return [];
-  }
-}
+// PRivaCYDEX disabled
+// async function getUniqueFromAssets() {
+//   if (checkDex === false) return [];
+//   try {
+//     const response = await axios.get('https://api.privacydex.io/api/SwapRoutes', {
+//       headers: {
+//         accept: 'text/plain'
+//       }
+//     });
+//
+//     if (response.status === 200) {
+//       const result = response.data.result;
+//       const uniqueFromAssets = new Set();
+//
+//       result.forEach(route => {
+//         uniqueFromAssets.add(route.fromAsset);
+//       });
+//
+//       return Array.from(uniqueFromAssets);
+//     } else {
+//       console.error('Failed to fetch data from the API.');
+//       return [];
+//     }
+//   } catch (error) {
+//     console.error('An error occurred:', error.message);
+//     return [];
+//   }
+// }
 
 // Function to construct the exchanges text
 async function getExchangesText() {
-  const uniqueFromAssets = await getUniqueFromAssets();
-
-  const dexcoins = uniqueFromAssets.length > 0 ? uniqueFromAssets.join(', ') : '';
+//   const uniqueFromAssets = await getUniqueFromAssets();
+//
+//   const dexcoins = uniqueFromAssets.length > 0 ? uniqueFromAssets.join(', ') : '';
 
   let exchangetext = `Question: What exchanges is PRivaCY Coin being traded on?\n\nAnswer:\nPRivaCY Coin is trading on:\n\nExchanges:\n`;
 
-  if (uniqueFromAssets.length > 0) {
-    exchangetext += `<a href="https://privacydex.io">PRivaCYDEX.io</a>: <b>No KYC / No Limits / No Trading Fees</b>\nTrading Pairs: ${dexcoins}\n\n`;
-  }
+//   if (uniqueFromAssets.length > 0) {
+//     exchangetext += `<a href="https://privacydex.io">PRivaCYDEX.io</a>: <b>No KYC / No Limits / No Trading Fees</b>\nTrading Pairs: ${dexcoins}\n\n`;
+//   }
 
   exchangetext += `<a href="https://nonkyc.io/?ref=64267adf8660a5f543741c6b/">NonKyc.io</a>: No KYC\nTrading Pairs: PRCY-USDT\n(You can also send bPRCY / pPRCY / tPRCY / wPRCY and trade 1:1 as PRCY)\n\n<a href="https://stakecube.net/">StakeCube</a>: No KYC\nTrading Pairs: PRCY-BTC / PRCY-USDT / PRCY-SCC\n\nAll current markets can be seen here: https://prcycoin.com/exchange\n\nNote: PRCY is not responsible for the coins you hold on an exchange.\n<b>Remember: not your keys, not your coins!</b>`;
 
@@ -119,7 +121,11 @@ function remindUsers() {
 bot.start((ctx) => ctx.reply("Hello! Welcome to the PrivaCY Coin Bot. Feel free to start by entering /help to see all available commands."));
 
 //Help command - listing all commands for user
-bot.help((ctx) => ctx.replyWithHTML("Hello! Welcome to the PrivaCY Coin Bot.\n\nBelow are a list of all the commands:\n/autobootstrap - Link to Auto BootStrap Tool\n/bbq - Link to BBQ\n/bootstrap - Link to BootStrap\n/bridge - Link to PRCY bridge\n/coingecko - Is PRCY listed on CoinGecko?\n/coinmarketcap - Is PRCY listed on CoinMarketCap?\n/comparison - Link to Comparison Chart\n/dex - Link to PRivaCYdex.io and Pairs\n/exchanges - What exchanges is PrivaCY Coin on?\n/explorer - Link to Explorer\n/faq - Other Questions?\n/finance_report - Link to the PrivaCY Coin Q2 Financial Report\n/freemarket - People buy and sell\n/gamble - Gamble with PRCY\n/gifparty - Used for fun, invite people to lounge for gif party\n/github - Link to GitHub\n/help - List all commands\n/international - PRCY international channels\n/kingkabab - Link to buy kabab with PRCY\n/linuxwallet - Link to the linuxwallet\n/macwallet - Link to the macwallet\n/masternodes - General Masternode description and instructions\n/mnscripts - Link to Masternode Scripts\n/multisigwallets - Link to the multisigwallet\n/newsletter - Link to sign up for the newsletter\n/passive_income - Link to Passive Income Opportunities\n/plane - Pay with PRCY for a private jet\n/poaminer - PoA Miner Instructions\n/premine - Info about the premine\n/promo - Link to Promotional materials\n/raspberry - Link to the rapsberry pi channel\n/retention - What is the Retention Plan?\n/rewards - What are the staking rewards?\n/roadmap - Latest Roadmap\n/rules - Chat Rules\n/scammers - Give our community a scammer warning\n/shop - Link to PRCY Shop\n/socialmedia - Social Media Accounts\n/staking - Can you stake PrivaCY Coin?\n/supply - What is the current supply of PrivaCY Coin?\n/support - Need tech support?\n/team - Who is on the PrivaCY Coin team?\n/update - How to update your wallet\n/wallets - Currently Supported Wallets\n/whitepaper - Latest Whitepaper\n/windowswallet - Link to the windows wallet\n/wrapped - Wrapped contract adresses"));
+bot.help((ctx) => ctx.replyWithHTML("Hello! Welcome to the PrivaCY Coin Bot.\n\nBelow are a list of all the commands:\n/autobootstrap - Link to Auto BootStrap Tool\n/bbq - Link to BBQ\n/bootstrap - Link to BootStrap\n" +
+    // PRivaCYDEX disabled: "/bridge - Link to PRCY bridge\n" +
+    "/coingecko - Is PRCY listed on CoinGecko?\n/coinmarketcap - Is PRCY listed on CoinMarketCap?\n/comparison - Link to Comparison Chart\n" +
+    // PRivaCYDEX disabled: "/dex - Link to PRivaCYdex.io and Pairs\n" +
+    "/exchanges - What exchanges is PrivaCY Coin on?\n/explorer - Link to Explorer\n/faq - Other Questions?\n/finance_report - Link to the PrivaCY Coin Q2 Financial Report\n/freemarket - People buy and sell\n/gamble - Gamble with PRCY\n/gifparty - Used for fun, invite people to lounge for gif party\n/github - Link to GitHub\n/help - List all commands\n/international - PRCY international channels\n/kingkabab - Link to buy kabab with PRCY\n/linuxwallet - Link to the linuxwallet\n/macwallet - Link to the macwallet\n/masternodes - General Masternode description and instructions\n/mnscripts - Link to Masternode Scripts\n/multisigwallets - Link to the multisigwallet\n/newsletter - Link to sign up for the newsletter\n/passive_income - Link to Passive Income Opportunities\n/plane - Pay with PRCY for a private jet\n/poaminer - PoA Miner Instructions\n/premine - Info about the premine\n/promo - Link to Promotional materials\n/raspberry - Link to the rapsberry pi channel\n/retention - What is the Retention Plan?\n/rewards - What are the staking rewards?\n/roadmap - Latest Roadmap\n/rules - Chat Rules\n/scammers - Give our community a scammer warning\n/shop - Link to PRCY Shop\n/socialmedia - Social Media Accounts\n/staking - Can you stake PrivaCY Coin?\n/supply - What is the current supply of PrivaCY Coin?\n/support - Need tech support?\n/team - Who is on the PrivaCY Coin team?\n/update - How to update your wallet\n/wallets - Currently Supported Wallets\n/whitepaper - Latest Whitepaper\n/windowswallet - Link to the windows wallet\n/wrapped - Wrapped contract adresses"));
 
 //Welcome command - a quick welcome, not used as much, mark for possible removal/add admin only
 bot.command('welcome', ctx => {
@@ -405,15 +411,18 @@ bot.command('bbq', ctx => {
   ctx.deleteMessage();
 });
 
-//Bridge command - Bridge information
-bot.command('bridge', ctx => {
-  ctx.replyWithHTML("Question: How do I bridge my PRCY to bPRCY/pPRCY/tPRCY/wPRCY and vice versa?\n\nAnswer: You can bridge between PRCY/bPRCY/pPRCY/tPRCY/wPRCY at:\n<a href='https://privacydex.io'>PRivaCYdex.io</a>\n\nCheck out our guide for instructions: <a href='https://prcycoin.com/knowledge-base/wallets/how-to-bridge-prcy-wprcy-bprcy/'> How to bridge</a>");
-  ctx.deleteMessage();
-});
+// PRivaCYDEX disabled (its only bridge link was PRivaCYDEX)
+// //Bridge command - Bridge information
+// bot.command('bridge', ctx => {
+//   ctx.replyWithHTML("Question: How do I bridge my PRCY to bPRCY/pPRCY/tPRCY/wPRCY and vice versa?\n\nAnswer: You can bridge between PRCY/bPRCY/pPRCY/tPRCY/wPRCY at:\n<a href='https://privacydex.io'>PRivaCYdex.io</a>\n\nCheck out our guide for instructions: <a href='https://prcycoin.com/knowledge-base/wallets/how-to-bridge-prcy-wprcy-bprcy/'> How to bridge</a>");
+//   ctx.deleteMessage();
+// });
 
 //Wrapped command - Wrapped information
 bot.command('wrapped', ctx => {
-  ctx.replyWithHTML("Question: What are the Wrapped PRCY (bPRCY/pPRCY/tPRCY/wPRCY) Contract Addresses?\n\nAnswer:\nWe highly recommend trying out the <a href='https://prcycoin.com/knowledge-base/incognito-prv/how-to-download-incognito/'>Incognito app</a> to trade Wrapped PRCY privately.\n\n<b><u><a href='https://bscscan.com/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>BSC Contract</a></u></b>\nTrade:\n\nOKX Dex:\n<a href='https://www.okx.com/web3/dex?irclickid=xVeyLSzNmxyNUakRwUzHdQtAUkDTmfSJVWPAwA0&af_sub1=ACE506286&irgwc=1&inputChain=56&inputCurrency=0xe9e7cea3dedca5984780bafc599bd69add087d56&outputChain=56&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>BUSD / bPRCY</a>\nPancakeSwap:\n<a href='https://pancakeswap.finance/swap?outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>BNB / bPRCY</a>\nJustMoney:\n<a href='https://just.money/?from=BNB&n=BSC&t=swap&to=BPRCY'>BNB / bPRCY</a>\n\n<a href='https://dex.guru/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116-bsc'>DexGuru</a>\n\nCharts:\n<a href='https://charts.bogged.finance/?token=0xdFC3829b127761a3218bFceE7fc92e1232c9D116'>BoggedFinance chart</a>\n<a href='https://poocoin.app/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>Poocoin chart</a>\n\n<b><u><a href='https://polygonscan.com/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>Polygon Contract</a></u></b>\nTrade:\n\nOKX Dex:\n<a href='https://www.okx.com/web3/dex?irclickid=xVeyLSzNmxyNUakRwUzHdQtAUkDTmfSJVWPAwA0&af_sub1=ACE506286&irgwc=1&inputChain=137&inputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116&outputChain=137&outputCurrency=0x2791bca1f2de4661ed88a30c99a7a9449aa84174'>USDC / pPRCY</a>\nQuickSwap:\n<a href='https://quickswap.exchange/#/swap?inputCurrency=ETH&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>MATIC / pPRCY</a>\n<a href='https://quickswap.exchange/#/swap?inputCurrency=0xc2132d05d31c914a87c6611c10748aeb04b58e8f&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>USDT / pPRCY</a>\n\n<a href='https://dex.guru/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116-polygon'>DexGuru</a>\n\nCharts:\n<a href='https://polygon.poocoin.app/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>Poocoin chart</a>\n<a href='https://info.quickswap.exchange/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>QuickSwap chart</a>\n\n<b><u><a href='https://tronscan.org/#/token20/TYV5eu6UgSPtxVLkPD9YfxmUEcXhum35yS'>TRON Contract</a></u></b>\nTrade:\nSunSwap:\n<a href='https://sunswap.com/?lang=en-US#/home?tokenAddress=TYV5eu6UgSPtxVLkPD9YfxmUEcXhum35yS&type=swap'>TRX / tPRCY</a>\n\nCharts:\n<a href='https://sunswap.com/?lang=en-US#/scan/detail/TYV5eu6UgSPtxVLkPD9YfxmUEcXhum35yS'>SunSwap chart</a>\n\n<b><u><a href='https://etherscan.io/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>ETH Contract</a></u></b>\nTrade:\nOKX Dex:\n<a href='https://www.okx.com/web3/dex?irclickid=xVeyLSzNmxyNUakRwUzHdQtAUkDTmfSJVWPAwA0&af_sub1=ACE506286&irgwc=1&inputChain=1&inputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116&outputChain=1&outputCurrency=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'>USDC / wPRCY</a>\nUniSwap:\n<a href='https://app.uniswap.org/#/swap?inputCurrency=ETH&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>ETH / wPRCY</a>\n<a href='https://app.uniswap.org/#/swap?inputCurrency=USDT&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>USDT / wPRCY</a>\n\n<a href='https://dex.guru/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116-eth'>DexGuru</a>\n\nCharts:\n<a href='https://info.uniswap.org/#/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>UniSwap chart</a>\n<a href='https://analytics.sushi.com/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>SushiSwap chart</a>\n\nCheck out our guide to Bridge to/from Wrapped PRCY:\n<a href='https://prcycoin.com/knowledge-base/wallets/how-to-bridge-prcy-wprcy-bprcy'>Swap to/from Wrapped PRCY</a> via our dex <a href='https://privacydex.io'>Privacydex.io</a>");
+  ctx.replyWithHTML("Question: What are the Wrapped PRCY (bPRCY/pPRCY/tPRCY/wPRCY) Contract Addresses?\n\nAnswer:\nWe highly recommend trying out the <a href='https://prcycoin.com/knowledge-base/incognito-prv/how-to-download-incognito/'>Incognito app</a> to trade Wrapped PRCY privately.\n\n<b><u><a href='https://bscscan.com/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>BSC Contract</a></u></b>\nTrade:\n\nOKX Dex:\n<a href='https://www.okx.com/web3/dex?irclickid=xVeyLSzNmxyNUakRwUzHdQtAUkDTmfSJVWPAwA0&af_sub1=ACE506286&irgwc=1&inputChain=56&inputCurrency=0xe9e7cea3dedca5984780bafc599bd69add087d56&outputChain=56&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>BUSD / bPRCY</a>\nPancakeSwap:\n<a href='https://pancakeswap.finance/swap?outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>BNB / bPRCY</a>\nJustMoney:\n<a href='https://just.money/?from=BNB&n=BSC&t=swap&to=BPRCY'>BNB / bPRCY</a>\n\n<a href='https://dex.guru/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116-bsc'>DexGuru</a>\n\nCharts:\n<a href='https://charts.bogged.finance/?token=0xdFC3829b127761a3218bFceE7fc92e1232c9D116'>BoggedFinance chart</a>\n<a href='https://poocoin.app/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>Poocoin chart</a>\n\n<b><u><a href='https://polygonscan.com/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>Polygon Contract</a></u></b>\nTrade:\n\nOKX Dex:\n<a href='https://www.okx.com/web3/dex?irclickid=xVeyLSzNmxyNUakRwUzHdQtAUkDTmfSJVWPAwA0&af_sub1=ACE506286&irgwc=1&inputChain=137&inputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116&outputChain=137&outputCurrency=0x2791bca1f2de4661ed88a30c99a7a9449aa84174'>USDC / pPRCY</a>\nQuickSwap:\n<a href='https://quickswap.exchange/#/swap?inputCurrency=ETH&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>MATIC / pPRCY</a>\n<a href='https://quickswap.exchange/#/swap?inputCurrency=0xc2132d05d31c914a87c6611c10748aeb04b58e8f&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>USDT / pPRCY</a>\n\n<a href='https://dex.guru/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116-polygon'>DexGuru</a>\n\nCharts:\n<a href='https://polygon.poocoin.app/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>Poocoin chart</a>\n<a href='https://info.quickswap.exchange/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>QuickSwap chart</a>\n\n<b><u><a href='https://tronscan.org/#/token20/TYV5eu6UgSPtxVLkPD9YfxmUEcXhum35yS'>TRON Contract</a></u></b>\nTrade:\nSunSwap:\n<a href='https://sunswap.com/?lang=en-US#/home?tokenAddress=TYV5eu6UgSPtxVLkPD9YfxmUEcXhum35yS&type=swap'>TRX / tPRCY</a>\n\nCharts:\n<a href='https://sunswap.com/?lang=en-US#/scan/detail/TYV5eu6UgSPtxVLkPD9YfxmUEcXhum35yS'>SunSwap chart</a>\n\n<b><u><a href='https://etherscan.io/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>ETH Contract</a></u></b>\nTrade:\nOKX Dex:\n<a href='https://www.okx.com/web3/dex?irclickid=xVeyLSzNmxyNUakRwUzHdQtAUkDTmfSJVWPAwA0&af_sub1=ACE506286&irgwc=1&inputChain=1&inputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116&outputChain=1&outputCurrency=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'>USDC / wPRCY</a>\nUniSwap:\n<a href='https://app.uniswap.org/#/swap?inputCurrency=ETH&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>ETH / wPRCY</a>\n<a href='https://app.uniswap.org/#/swap?inputCurrency=USDT&outputCurrency=0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>USDT / wPRCY</a>\n\n<a href='https://dex.guru/token/0xdfc3829b127761a3218bfcee7fc92e1232c9d116-eth'>DexGuru</a>\n\nCharts:\n<a href='https://info.uniswap.org/#/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>UniSwap chart</a>\n<a href='https://analytics.sushi.com/tokens/0xdfc3829b127761a3218bfcee7fc92e1232c9d116'>SushiSwap chart</a>\n\nCheck out our guide to Bridge to/from Wrapped PRCY:\n<a href='https://prcycoin.com/knowledge-base/wallets/how-to-bridge-prcy-wprcy-bprcy'>Swap to/from Wrapped PRCY</a>" +
+    // PRivaCYDEX disabled: " via our dex <a href='https://privacydex.io'>Privacydex.io</a>" +
+    "");
   ctx.deleteMessage();
 });
 
@@ -441,31 +450,33 @@ bot.command('shop', ctx => {
   ctx.deleteMessage();
 });
 
-// Function to construct the dex links
-async function getDexLinks() {
-  const uniqueFromAssets = await getUniqueFromAssets();
+// PRivaCYDEX disabled
+// // Function to construct the dex links
+// async function getDexLinks() {
+//   const uniqueFromAssets = await getUniqueFromAssets();
+//
+//   if (uniqueFromAssets.length === 0) {
+//     return 'Error fetching exchange data. Please try again later.';
+//   }
+//
+//   const dexLinks = uniqueFromAssets.map(asset => {
+//     const link = `https://privacydex.io/Swap?from=${encodeURIComponent(asset)}&to=PRCY`;
+//     return `<a href="${link}">${asset}</a>`;
+//   });
+//
+//   return dexLinks.join('\n');
+// }
 
-  if (uniqueFromAssets.length === 0) {
-    return 'Error fetching exchange data. Please try again later.';
-  }
-
-  const dexLinks = uniqueFromAssets.map(asset => {
-    const link = `https://privacydex.io/Swap?from=${encodeURIComponent(asset)}&to=PRCY`;
-    return `<a href="${link}">${asset}</a>`;
-  });
-
-  return dexLinks.join('\n');
-}
-
-// Dex command - PrivacyDex.io information
-bot.command('dex', async ctx => {
-  const dexLinks = await getDexLinks();
-
-  const replyText = `Question: What coins can be swapped for PRCY at PRivaCYDEX.io?\n\nAnswer: Below are the coins that you can swap to PRCY/Wrapped PRCY on PRivaCYDEX.io:\n\n${dexLinks}`;
-
-  ctx.replyWithHTML(replyText);
-  ctx.deleteMessage();
-});
+// PRivaCYDEX disabled
+// // Dex command - PrivacyDex.io information
+// bot.command('dex', async ctx => {
+//   const dexLinks = await getDexLinks();
+//
+//   const replyText = `Question: What coins can be swapped for PRCY at PRivaCYDEX.io?\n\nAnswer: Below are the coins that you can swap to PRCY/Wrapped PRCY on PRivaCYDEX.io:\n\n${dexLinks}`;
+//
+//   ctx.replyWithHTML(replyText);
+//   ctx.deleteMessage();
+// });
 
 //Promotion materials command - information and link to Promo materials
 bot.command('promo', ctx => {
@@ -499,7 +510,9 @@ bot.command('rewards', ctx => {
 
 //Premine command
 bot.command('premine', ctx => {
-  ctx.replyWithHTML("Question: <b>PrivaCY Coin Premine</b>\n\nAnswer:\n\nWe want to stay away from the discussions to become a security.\nWe need value to grow in means of development and pay our running costs. A premine is a solution to get the means to compensate third party costs or salaries, marketing and create liquidity in exchanges.\n\nWe have examined all other privacy coins first, looked how they developed and their background.\nThe majority of the privacy coins have had a large investment round, in other words the luxury to select a premined ratio. We started differently, no ICO. Just us, <a href='https://prcycoin.com/our-team/'>the team</a>, 6 people, funding all. In our mind, the future is important and we do not want to start something and fail.\n\nFrom a contingency point of view we decided for this ratio. Not scientific but from a project planning view and to create a coin for the future. We know a <a href='https://prcycoin.com/whitepaper/'>premine</a> is not popular, we realize it and we decided to have open <a href='https://prcycoin.com/wp-content/uploads/2021/07/2ND-QT-2021-FINANCIAL-REPORT-PRCY.pdf'>bookkeeping</a> about all our costs and coins.\n\nEach quarter we open the <a href='https://prcycoin.com/wp-content/uploads/2021/07/2ND-QT-2021-FINANCIAL-REPORT-PRCY.pdf'>books</a> and explain how we managed this project. Via this means you can verify if you are still happy or not how we run this project. Our actions are verifiable too, combine it all what you see.\nWe are very efficient , we do not waste time or money, we invest as much as possible in added value.\nI am sure you all have noticed how fast we accomplish <a href='https://prcycoin.com/achievements/'>milestones</a> like the <a href='http://privacydex.io/'>PRivaCYdex.io</a> or <a href='https://prcycoin.com/announcement/buyback-program-announcement/'>Buy back plan</a>. While others taking their time.\n\nHopes it satisfies your curiosity about the ratio. Have a look how much we allocated to <a href='https://prcycoin.com/whitepaper/'>reward</a> you as our community, it’s 30%, with this in mind without a <a href='https://prcycoin.com/whitepaper/'>premine</a> we could not do it like this.\nIt gives us the means to do it together, you, us, the community and all others.");
+  ctx.replyWithHTML("Question: <b>PrivaCY Coin Premine</b>\n\nAnswer:\n\nWe want to stay away from the discussions to become a security.\nWe need value to grow in means of development and pay our running costs. A premine is a solution to get the means to compensate third party costs or salaries, marketing and create liquidity in exchanges.\n\nWe have examined all other privacy coins first, looked how they developed and their background.\nThe majority of the privacy coins have had a large investment round, in other words the luxury to select a premined ratio. We started differently, no ICO. Just us, <a href='https://prcycoin.com/our-team/'>the team</a>, 6 people, funding all. In our mind, the future is important and we do not want to start something and fail.\n\nFrom a contingency point of view we decided for this ratio. Not scientific but from a project planning view and to create a coin for the future. We know a <a href='https://prcycoin.com/whitepaper/'>premine</a> is not popular, we realize it and we decided to have open <a href='https://prcycoin.com/wp-content/uploads/2021/07/2ND-QT-2021-FINANCIAL-REPORT-PRCY.pdf'>bookkeeping</a> about all our costs and coins.\n\nEach quarter we open the <a href='https://prcycoin.com/wp-content/uploads/2021/07/2ND-QT-2021-FINANCIAL-REPORT-PRCY.pdf'>books</a> and explain how we managed this project. Via this means you can verify if you are still happy or not how we run this project. Our actions are verifiable too, combine it all what you see.\nWe are very efficient , we do not waste time or money, we invest as much as possible in added value.\nI am sure you all have noticed how fast we accomplish <a href='https://prcycoin.com/achievements/'>milestones</a> like the " +
+    // PRivaCYDEX disabled: "<a href='http://privacydex.io/'>PRivaCYdex.io</a> or " +
+    "<a href='https://prcycoin.com/announcement/buyback-program-announcement/'>Buy back plan</a>. While others taking their time.\n\nHopes it satisfies your curiosity about the ratio. Have a look how much we allocated to <a href='https://prcycoin.com/whitepaper/'>reward</a> you as our community, it’s 30%, with this in mind without a <a href='https://prcycoin.com/whitepaper/'>premine</a> we could not do it like this.\nIt gives us the means to do it together, you, us, the community and all others.");
   ctx.deleteMessage();
 });
 
@@ -627,24 +640,18 @@ bot.hears([/fuck/i], (ctx) => {
 
 //Check for edited message scam posts
 bot.on('edited_message', (ctx) => {
-  //let chatid = ctx.message.chat.id;
-  //let userid = ctx.message.from.id;
-  let msg = ctx.message;
-  if (ctx.from._is_in_admin_list) {
-  } else {
-    if (ctx.editedMessage.photo) {
-      //ctx.deleteMessage();
-      //bot.kickChatMember(chatid, userid);
-    }
-    //If message contains link
-    if (msg.includes = "tinyurl.com") {
-      ctx.deleteMessage();
-    }
-    if (msg.includes = "bit.ly") {
-      ctx.deleteMessage();
-    }
+  if (ctx.from._is_in_admin_list) return; // admin, let it slide
+
+  //Edited updates arrive on ctx.editedMessage (ctx.message is undefined here)
+  const text = (ctx.editedMessage.text || ctx.editedMessage.caption || '').toLowerCase();
+  //If message contains a shortened link
+  if (text.includes("tinyurl.com") || text.includes("bit.ly")) {
+    ctx.deleteMessage();
   }
 });
+
+//Log failed Telegram calls (e.g. missing delete/ban rights) instead of letting Node exit
+process.on('unhandledRejection', (err) => console.error('Unhandled rejection:', err.message || err));
 
 //Clear the command queue (helps prevent backlog when restarted)
 bot.polling.offset = -1;
